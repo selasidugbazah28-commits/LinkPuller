@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/LinkPuller.iml" filepath="$PROJECT_DIR$/LinkPuller.iml" />
+      <module fileurl="file://$PROJECT_DIR$/LinkPullerv2.iml" filepath="$PROJECT_DIR$/LinkPullerv2.iml" />
     </modules>
   </component>
 </project>

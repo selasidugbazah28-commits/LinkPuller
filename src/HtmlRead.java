@@ -1,8 +1,20 @@
 import java.net.*;
 import java.io.*;
 import java.util.Scanner;
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
 
-public class HtmlRead {
+public class HtmlRead implements ActionListener {
+    private JFrame mainFrame;
+    private JLabel statusLabel;
+    private JPanel controlPanel;
+    private JMenuBar mb;
+    private JMenu file, edit, help;
+    private JMenuItem cut, copy, paste, selectAll;
+    private JTextArea ta; //typing area
+    private int WIDTH=800;
+    private int HEIGHT=700;
     public static void main(String[] args) {
         HtmlRead app= new HtmlRead();
     }
@@ -64,5 +76,18 @@ public class HtmlRead {
         }
 
 
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        String command = e.getActionCommand();
+
+        if (command.equals("OK")) {
+            statusLabel.setText("Ok Button clicked.");
+        } else if (command.equals("Submit")) {
+            statusLabel.setText("Submit Button clicked.");
+        } else {
+            statusLabel.setText("Cancel Button clicked.");
+        }
     }
 }
