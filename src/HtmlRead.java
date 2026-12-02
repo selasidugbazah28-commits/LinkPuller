@@ -23,6 +23,7 @@ public class HtmlRead implements ActionListener {
         app.showEventDemo();
     }
 
+
     private void prepareGUI() {
         mainFrame = new JFrame("Java SWING Examples");
         mainFrame.setSize(WIDTH, HEIGHT);
@@ -74,11 +75,11 @@ public class HtmlRead implements ActionListener {
     }
 
     public HtmlRead() {
-
+        prepareGUI();
         String runAgain = "Yes"; // Makes it so you could rerun the program without rehitting the play button
         Scanner input = new Scanner(System.in); // Allows for text based reading from the console
         while (runAgain.equalsIgnoreCase("Yes")) {
-            prepareGUI();
+
             try {
 
 
@@ -132,6 +133,7 @@ public class HtmlRead implements ActionListener {
             runAgain = input.nextLine(); // input yes or no here to rerun the program or end it, anything but "Yes" or "yes" ends the program
 
         }
+
 
 
     }
