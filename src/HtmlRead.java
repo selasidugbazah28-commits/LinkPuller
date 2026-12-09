@@ -13,6 +13,8 @@ public class HtmlRead implements ActionListener {
     private JMenu file, edit, help;
     private JMenuItem cut, copy, paste, selectAll;
     private JTextArea ta; //typing area
+    private JTextField filterField;
+    private JTextField urlField;
     private int WIDTH = 800;
     private int HEIGHT = 700;
 
@@ -25,9 +27,11 @@ public class HtmlRead implements ActionListener {
 
 
     private void prepareGUI() {
-        mainFrame = new JFrame("Java SWING Examples");
+        mainFrame = new JFrame("Link Puller ");
         mainFrame.setSize(WIDTH, HEIGHT);
-        mainFrame.setLayout(new GridLayout(3, 1)); // makes boxes in the frame that are the exact same dimensions
+        mainFrame.setLayout(new BorderLayout()); // makes boxes in the frame that are the exact same dimensions
+
+
 
         //menu at top
         cut = new JMenuItem("cut");
@@ -53,7 +57,6 @@ public class HtmlRead implements ActionListener {
         //end menu at top
 
         ta = new JTextArea(); //use it starting with a J, not without it
-        ta.setBounds(50, 5, WIDTH - 100, HEIGHT - 50);
         mainFrame.add(mb);  //add menu bar
         mainFrame.add(ta);//add typing area
         mainFrame.setJMenuBar(mb); //set menu bar
@@ -61,38 +64,43 @@ public class HtmlRead implements ActionListener {
         statusLabel = new JLabel("", JLabel.CENTER); //after you click a button, an untypeable set of letters show up
         statusLabel.setSize(350, 100);
 
+        urlField =  new JTextField(40);
+        filterField = new JTextField(12);
+
         mainFrame.addWindowListener(new WindowAdapter() {
             public void windowClosing(WindowEvent windowEvent) {
                 System.exit(0);
             }
         });
         controlPanel = new JPanel();
-        controlPanel.setLayout(new BorderLayout()); //set the layout of the pannel
 
-        mainFrame.add(controlPanel);
-        mainFrame.add(statusLabel);
+        JPanel inputPanel = new JPanel();
+        inputPanel.add(new JLabel("Input: "));
+        inputPanel.add(urlField);
+
+        JPanel topPanel = new JPanel(new GridLayout(2,1));
+        topPanel.add(inputPanel);
+        topPanel.add(controlPanel);
+
+
+
+        mainFrame.add(topPanel, BorderLayout.NORTH);
+        mainFrame.add(new JScrollPane(ta),BorderLayout.CENTER);
         mainFrame.setVisible(true); // makes boxes in the frame that are the exact same dimensions
     }
 
+
     public HtmlRead() {
         prepareGUI();
-        String runAgain = "Yes"; // Makes it so you could rerun the program without rehitting the play button
-        Scanner input = new Scanner(System.in); // Allows for text based reading from the console
-        while (runAgain.equalsIgnoreCase("Yes")) {
+    }
+    private void readLinks(String filter2)
+    {
+        ta.setText("");
 
             try {
 
 
-                System.out.println("Please enter a link (Add the entirety of it): "); // put your own link
-                String website = input.nextLine(); // paste here
-
-                System.out.println("You would like to see links that contain: "); // what keywords would you like to see?
-                String filter2 = input.nextLine(); // input here
-
-
-                System.out.println();
-                //URL fred = new URL("https://open.spotify.com/"); // Where we look to pull links from (Spotify)
-                URL bob = new URL(website); // Where we look to pull links from
+                URL bob = new URL(urlField.getText()); // Where we look to pull links from
                 URLConnection urlc = bob.openConnection();
                 urlc.setRequestProperty("User-Agent", "Mozilla 5.0 (Windows; U; " + "Windows NT 5.1; en-US; rv:1.8.0.11) ");
                 BufferedReader reader = new BufferedReader(
@@ -100,61 +108,56 @@ public class HtmlRead implements ActionListener {
                 String line;
 
                 while ((line = reader.readLine()) != null) {
-                    //  if (line.contains("milton")) {
-                    //    System.out.println("where = " + line.indexOf(".edu"));
-                    //   System.out.println(line);
-                    // }
 
 
                     String[] pieces = line.split("href=\""); // Splits the line at href=" to print each link seperately
-                    //line.replace("\'"," \"");
-                    String filter = "Spotify"; // Filters for only links that contain spotify in them
+
 
                     for (int i = 1; i < pieces.length; i++) { // starts at 1 since 0 is just the text before the first link
                         int end = pieces[i].indexOf("\""); // finds the quote at the end of each link
+                        if (end ==-1 ){
+                            continue;
+                        }
                         String link = pieces[i].substring(0, end); // keeps only the text between the href and last quote
                         if (link.contains("")) {
-                            //System.out.println(link); // This allows me to see every link in spotify
+
                         }
                         if (link.toLowerCase().contains(filter2.toLowerCase()) && link.contains("http") || link.contains("href=")) { // This makes the filter include lowercase and capital. Everything that contains milton and has http (No partial links) are printed out
 
-                            System.out.println(link); // This prints out only links that contain spotify
+                            ta.append(link + "\n");
                         }
                     }
                 }
                 reader.close();
             } catch (
                     Exception ex) { // This lets you know if there is something wrong with the link, catches run problems
-                //System.out.println(ex);
-                System.out.println("Poopy butt try again with a better link!" +
-                        "");// Tells you to try again if a problem arises with the link ; very stinky extension from Mx. Bradford
-            }
-            System.out.println("Run Again? (Yes/No)"); // After all the links are pasted, ask if you would like to rerun the program with a possible different link
-            runAgain = input.nextLine(); // input yes or no here to rerun the program or end it, anything but "Yes" or "yes" ends the program
 
+                ta.setText("Poopy butt try again with a better link!");
+            }
         }
 
 
 
-    }
+   // }
 
     private void showEventDemo() {
 
-        JButton okButton = new JButton("OK");
+        JButton resetButton = new JButton("Reset");
         JButton submitButton = new JButton("Submit");
-        JButton cancelButton = new JButton("Cancel");
+        JButton refineButton = new JButton("Refine");
 
-        okButton.setActionCommand("OK");
+        resetButton.setActionCommand("Reset");
         submitButton.setActionCommand("Submit");
-        cancelButton.setActionCommand("Cancel");
+        refineButton.setActionCommand("Refine");
 
-        okButton.addActionListener(new ButtonClickListener());
+        resetButton.addActionListener(new ButtonClickListener());
         submitButton.addActionListener(new ButtonClickListener());
-        cancelButton.addActionListener(new ButtonClickListener());
+        refineButton.addActionListener(new ButtonClickListener());
 
-        controlPanel.add(okButton, BorderLayout.WEST);
-        controlPanel.add(submitButton, BorderLayout.CENTER);
-        controlPanel.add(cancelButton, BorderLayout.EAST);
+        controlPanel.add(refineButton);
+        controlPanel.add(submitButton);
+        controlPanel.add(filterField);
+        controlPanel.add(resetButton);
 
         mainFrame.setVisible(true);
     }
@@ -175,12 +178,14 @@ public class HtmlRead implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             String command = e.getActionCommand();
 
-            if (command.equals("OK")) {
-                statusLabel.setText("Ok Button clicked.");
-            } else if (command.equals("Submit")) {
-                statusLabel.setText("Submit Button clicked.");
+            if (command.equals("Submit")) {
+                readLinks("");
+            } else if (command.equals("Refine")) {
+                readLinks(filterField.getText());
             } else {
-                statusLabel.setText("Cancel Button clicked.");
+                urlField.setText("");
+                filterField.setText("");
+                ta.setText("");
             }
         }
     }
