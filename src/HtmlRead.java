@@ -132,7 +132,7 @@ public class HtmlRead implements ActionListener {
             } catch (
                     Exception ex) { // This lets you know if there is something wrong with the link, catches run problems
 
-                ta.setText("Poopy butt try again with a better link!");
+                ta.setText("Poopy butt try again");
             }
         }
 
